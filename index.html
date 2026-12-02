@@ -58,6 +58,11 @@
 <link rel="stylesheet" href="social.css">
 <link rel="stylesheet" href="profiles.css">
 <script src="profile-shared.js" defer></script><script src="maids.js" defer></script>
+<style>
+#bgm-toggle{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:10;min-height:44px;background:#fff;font-size:14px}
+#motion{bottom:calc(72px + env(safe-area-inset-bottom))}
+.intro-active #bgm-toggle{visibility:hidden}
+</style>
 </head>
 <body>
 <header><a href="#cover">MellowCherie</a><nav aria-label="ページ内"><a href="#room">ホーム</a><a href="#maids">メイド紹介</a><a href="#calendar">カレンダー</a><a href="#gallery">ギャラリー</a><a href="#story">コンセプト</a><a href="https://x.com/me11ow_vrc" target="_blank" rel="noopener noreferrer" aria-label="公式X（新しいタブで開きます）">公式X ↗</a></nav></header>
@@ -81,6 +86,8 @@
 <section class="story" id="story"><div class="story-frame reveal"><div class="eyebrow">Our Concept</div><div class="ornament" aria-hidden="true">❦</div><h2>イベントコンセプト</h2><div class="concept-copy"><p>水色とピンクをメインカラーに、パステルカラーで統一した、ふんわりかわいい世界観の女性限定メイドカフェ 🩵🩷</p><p class="concept-message">𓂃 女の子が、かわいいメイドの女の子に<br>癒される特別な空間 𓂃</p><p>1対1の接客をメインに、お客様一人ひとりに寄り添い、女の子同士だからこそ楽しめる、甘くてときめくひとときをお届けします。</p><p>かわいいものに囲まれながら、日常を忘れてゆったり過ごせる、女の子のための癒しのメイドカフェを目指しています🫧🫧</p></div><div class="name-story"><div class="eyebrow">The meaning behind our name</div><h3>めろうしぇりーの名前の由来</h3><p>可愛い女の子達と甘く穏やかな時間を過ごして欲しいという願いを込めて、めろうしぇりーと名前をつけました。</p></div><div class="signature">With love, MellowCherie</div></div></section>
 </main><footer class="end"><a href="#cover" id="return">表紙にもどる ↑</a><small>© MellowCherie · A little book of dreams</small></footer>
 <button class="sound" id="motion" aria-pressed="false">動きを止める Ⅱ</button>
+<audio id="bgm" src="bgm.wav" loop preload="none"></audio>
+<button class="sound" type="button" id="bgm-toggle" aria-label="BGM" aria-pressed="false" hidden>音 OFF</button>
 <dialog class="maid-modal" id="maid-profile" aria-labelledby="maid-name"><button class="close" aria-label="閉じる">×</button><div class="maid-detail"><div class="maid-photo" id="maid-detail-photo"></div><div class="maid-profile"><div class="eyebrow">Meet our maid</div><h2 id="maid-name">メイド名</h2><span class="profile-status">プロフィール準備中</span><dl><div><dt>好きなもの</dt><dd id="maid-likes">未登録</dd></div><div><dt>ひとこと</dt><dd id="maid-message">ご紹介文を準備しています。</dd></div></dl><a class="maid-social" id="maid-social" target="_blank" rel="noopener noreferrer" hidden>X プロフィール ↗</a><p class="note">写真・お名前・プロフィールは、今後こちらに掲載します。</p></div></div></dialog>
 <dialog class="gallery-modal" id="gallery-viewer" aria-labelledby="gallery-photo-title"><button class="close" aria-label="閉じる">×</button><div class="gallery-visual" id="gallery-large"></div><div class="gallery-toolbar"><div aria-live="polite" aria-atomic="true"><h2 id="gallery-photo-title">写真</h2><p id="gallery-photo-caption">掲載準備中</p></div><div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="前の写真">←</button><span class="gallery-count" id="gallery-count">1 / 6</span><button type="button" id="gallery-next" aria-label="次の写真">→</button></div></div></dialog>
 <script>
@@ -140,4 +147,5 @@ if(!reduce.matches&&!location.hash){
  skip.addEventListener('click',enterRoom);intro.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();enterRoom()}else if(e.key==='Tab'){e.preventDefault();skip.focus()}});reduce.addEventListener('change',onReduce);timer=setTimeout(enterRoom,1720);
 }
 </script><script src="calendar.js"></script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<script src="bgm.js"></script>
 </body></html>
