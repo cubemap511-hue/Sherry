@@ -1,33 +1,26 @@
 const bgm = document.querySelector('#bgm');
 const bgmToggle = document.querySelector('#bgm-toggle');
-let soundRequested = true;
-
-function updateBgmButton() {
-  const playing = !bgm.paused && !bgm.error;
-  bgmToggle.textContent = playing ? '音 ON' : '音 OFF';
-  bgmToggle.setAttribute('aria-pressed', String(playing));
-}
+let soundEnabled = true;
 
 function playBgm() {
-  bgm.play().catch(updateBgmButton);
-}
-
-for (const event of ['play', 'pause', 'error']) {
-  bgm.addEventListener(event, updateBgmButton);
+  // If autoplay is blocked, the first page click can start playback.
+  bgm.play().catch(() => {});
 }
 
 bgmToggle.hidden = false;
 bgmToggle.addEventListener('click', () => {
-  soundRequested = bgm.paused;
-  if (soundRequested) {
+  soundEnabled = !soundEnabled;
+  bgmToggle.textContent = soundEnabled ? '音 ON' : '音 OFF';
+  bgmToggle.setAttribute('aria-pressed', String(soundEnabled));
+  if (soundEnabled) {
     playBgm();
   } else {
     bgm.pause();
   }
 });
 
-document.querySelector('#open').addEventListener('click', () => {
-  if (soundRequested && bgm.paused) {
+document.addEventListener('click', (event) => {
+  if (soundEnabled && bgm.paused && !bgmToggle.contains(event.target)) {
     playBgm();
   }
 });

@@ -87,7 +87,7 @@
 </main><footer class="end"><a href="#cover" id="return">表紙にもどる ↑</a><small>© MellowCherie · A little book of dreams</small></footer>
 <button class="sound" id="motion" aria-pressed="false">動きを止める Ⅱ</button>
 <audio id="bgm" src="bgm.wav" loop preload="none"></audio>
-<button class="sound" type="button" id="bgm-toggle" aria-label="BGM" aria-pressed="false" hidden>音 OFF</button>
+<button class="sound" type="button" id="bgm-toggle" aria-label="BGM" aria-pressed="true" hidden>音 ON</button>
 <dialog class="maid-modal" id="maid-profile" aria-labelledby="maid-name"><button class="close" aria-label="閉じる">×</button><div class="maid-detail"><div class="maid-photo" id="maid-detail-photo"></div><div class="maid-profile"><div class="eyebrow">Meet our maid</div><h2 id="maid-name">メイド名</h2><span class="profile-status">プロフィール準備中</span><dl><div><dt>好きなもの</dt><dd id="maid-likes">未登録</dd></div><div><dt>ひとこと</dt><dd id="maid-message">ご紹介文を準備しています。</dd></div></dl><a class="maid-social" id="maid-social" target="_blank" rel="noopener noreferrer" hidden>X プロフィール ↗</a><p class="note">写真・お名前・プロフィールは、今後こちらに掲載します。</p></div></div></dialog>
 <dialog class="gallery-modal" id="gallery-viewer" aria-labelledby="gallery-photo-title"><button class="close" aria-label="閉じる">×</button><div class="gallery-visual" id="gallery-large"></div><div class="gallery-toolbar"><div aria-live="polite" aria-atomic="true"><h2 id="gallery-photo-title">写真</h2><p id="gallery-photo-caption">掲載準備中</p></div><div class="gallery-controls"><button type="button" id="gallery-prev" aria-label="前の写真">←</button><span class="gallery-count" id="gallery-count">1 / 6</span><button type="button" id="gallery-next" aria-label="次の写真">→</button></div></div></dialog>
 <script>
@@ -147,5 +147,5 @@ if(!reduce.matches&&!location.hash){
  skip.addEventListener('click',enterRoom);intro.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();enterRoom()}else if(e.key==='Tab'){e.preventDefault();skip.focus()}});reduce.addEventListener('change',onReduce);timer=setTimeout(enterRoom,1720);
 }
 </script><script src="calendar.js"></script><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-<script src="bgm.js"></script>
+<script src="bgm.js?v=2"></script>
 </body></html>
