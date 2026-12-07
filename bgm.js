@@ -7,7 +7,13 @@ function playBgm() {
   bgm.play().catch(() => {});
 }
 
-bgmToggle.hidden = false;
+const bgmControls = document.querySelector('#bgm-controls');
+const bgmVolume = document.querySelector('#bgm-volume');
+bgm.volume = bgmVolume.valueAsNumber / 100;
+bgmVolume.addEventListener('input', () => {
+  bgm.volume = bgmVolume.valueAsNumber / 100;
+});
+bgmControls.hidden = false;
 bgmToggle.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
   bgmToggle.textContent = soundEnabled ? '音 ON' : '音 OFF';
